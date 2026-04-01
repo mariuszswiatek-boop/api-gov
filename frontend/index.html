@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HistoriaPojazdu Proxy UI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Historia pojazdu przez lokalny proxy</h1>
+      <p class="hint">
+        Formularz wywołuje lokalny backend <code>/api/search</code>, który komunikuje się
+        z API HistoriaPojazdu.
+      </p>
+
+      <form id="search-form" novalidate>
+        <label for="registrationNumber">Numer rejestracyjny</label>
+        <input id="registrationNumber" name="registrationNumber" required />
+
+        <label for="VINNumber">VIN</label>
+        <input id="VINNumber" name="VINNumber" minlength="6" required />
+
+        <label for="firstRegistrationDate">Data pierwszej rejestracji</label>
+        <input
+          id="firstRegistrationDate"
+          name="firstRegistrationDate"
+          type="text"
+          placeholder="YYYY-MM-DD lub DD.MM.YYYY"
+          required
+        />
+
+        <button id="submit-button" type="submit">Pobierz dane</button>
+      </form>
+
+      <section id="state" class="state hidden"></section>
+
+      <section class="results">
+        <h2>Wyniki</h2>
+        <div class="result-card">
+          <h3>Vehicle</h3>
+          <pre id="result-vehicle">Brak danych</pre>
+        </div>
+        <div class="result-card">
+          <h3>Carfax</h3>
+          <pre id="result-carfax">Brak danych</pre>
+        </div>
+        <div class="result-card">
+          <h3>Autodna</h3>
+          <pre id="result-autodna">Brak danych</pre>
+        </div>
+        <div class="result-card">
+          <h3>Timeline</h3>
+          <pre id="result-timeline">Brak danych</pre>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
